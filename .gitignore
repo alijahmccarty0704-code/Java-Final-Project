@@ -1,3 +1,5 @@
 # Java Class files
 *.class
 
+# MACOS Files
+*.DS_Store
