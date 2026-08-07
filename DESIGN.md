@@ -42,14 +42,31 @@ The application is intended to help defense-company administrators track personn
 
 ### `Personnel`
 
-**Current status:** Initial class shell created; record design is still in progress.
+**Current status:** Core record fields and public constructor implemented; access and update behavior is still in progress.
 
-The following decisions must be made before implementation:
+**Current responsibility:**
 
-- What information describes one person?
-- Which field uniquely identifies a person?
-- Which fields should be private?
-- Which information can be updated after the object is created?
+- Represents one personnel record.
+- Stores the personnel ID, name, role, and readiness status.
+- Initializes all four fields when a new object is constructed.
+
+**Implemented design:**
+
+| Field | Purpose | Access |
+|---|---|---|
+| `personnelID` | Uniquely identifies the personnel record | Private |
+| `name` | Stores the person's name | Private |
+| `role` | Stores the person's assigned role | Private |
+| `readinessStatus` | Stores the person's current readiness status | Private |
+
+- The class has a public constructor that requires values for all four fields.
+- All record fields are private to protect the object's internal data.
+
+**Decisions still open:**
+
+- Which fields can be updated after the object is created?
+- Which fields need public getter methods?
+- What validation rules apply to each field?
 - What actions belong inside the `Personnel` class?
 - What should be displayed when a personnel record is printed?
 
@@ -115,11 +132,14 @@ The readiness calculation has not been finalized. The design must eventually def
 | Use a `while` loop for the main menu | Allows the user to perform multiple actions before exiting | Implemented |
 | Use a `switch` statement for menu routing | Clearly maps each numeric choice to one application action | Implemented |
 | Create one `Scanner` outside the loop | Allows the same input resource to be reused until the application exits | Implemented |
+| Store personnel ID, name, role, and readiness status as private fields | These values define one personnel record while remaining protected from direct outside access | Implemented |
+| Require all four personnel values through a public constructor | Ensures each new personnel object starts with the required record data | Implemented |
 | Separate record storage from menu control | Prevents the application entry point from owning every responsibility | Planned |
 
 ## Open Questions
 
-- Which fields belong in `Personnel`?
+- Which personnel fields can be changed after construction?
+- Which personnel fields require public getter methods?
 - Which status values will be accepted?
 - Which class will own and manage the record collections?
 - How will unique IDs be formatted and validated?
@@ -129,4 +149,4 @@ The readiness calculation has not been finalized. The design must eventually def
 
 ## Next Design Checkpoint
 
-Complete the `Personnel` design by choosing its fields, identifying its unique ID, and deciding which information can change after construction. Update this document before implementing those decisions in `Personnel.java`.
+Decide which personnel fields must be readable or changeable after construction. Document those access rules before adding getter or update methods to `Personnel.java`.
